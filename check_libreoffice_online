@@ -238,9 +238,9 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 範例:
-  %(prog)s -H 192.168.1.100 -u admin -p admin
-  %(prog)s -H 192.168.1.100 -u admin -p admin --ssl -w 80 -c 90
-  %(prog)s -H example.com -u admin -p secret --ssl --insecure -t 10
+    %(prog)s -H 192.168.1.100 -u admin -p admin
+    %(prog)s -H 192.168.1.100 -u admin -p admin --ssl -w 80 -c 90
+    %(prog)s -H example.com -u admin -p secret --ssl --insecure -t 10
         """
     )
 
