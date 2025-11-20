@@ -30,11 +30,11 @@ STATE_UNKNOWN = 3
 
 class OxOfficeMetrics:
     """解析 OxOffice Online metrics"""
-    
+
     def __init__(self, metrics_text):
         self.metrics = {}
         self.parse_metrics(metrics_text)
-    
+
     def parse_metrics(self, text):
         """解析 Prometheus 格式的 metrics"""
         for line in text.strip().split('\n'):
@@ -46,11 +46,11 @@ class OxOfficeMetrics:
                         self.metrics[key] = float(value)
                     except ValueError:
                         self.metrics[key] = value
-    
+
     def get(self, key, default=0):
         """取得 metric 值"""
         return self.metrics.get(key, default)
-    
+
     def get_memory_usage_percent(self):
         """計算記憶體使用率（百分比）"""
         total = self.get('global_host_system_memory_bytes')
@@ -58,7 +58,7 @@ class OxOfficeMetrics:
         if total > 0:
             return (used / total) * 100
         return 0
-    
+
     def get_memory_available_percent(self):
         """計算可用記憶體百分比"""
         total = self.get('global_host_system_memory_bytes')
@@ -70,18 +70,18 @@ class OxOfficeMetrics:
 
 def check_oxoffice(args):
     """執行 OxOffice Online 檢查"""
-    
+
     # 建立 URL
     protocol = 'https' if args.ssl else 'http'
     port = args.port if args.port else (443 if args.ssl else 9980)
     url = f"{protocol}://{args.host}:{port}/oxool/getMetrics"
-    
+
     # 狀態訊息列表
     messages = []
     warnings = []
     criticals = []
     perfdata = []
-    
+
     try:
         # 發送 HTTP 請求
         response = requests.get(
@@ -90,109 +90,109 @@ def check_oxoffice(args):
             timeout=args.timeout,
             verify=not args.insecure
         )
-        
+
         if response.status_code != 200:
             print(f"CRITICAL - HTTP {response.status_code}: 無法取得 metrics")
             return STATE_CRITICAL
-        
+
         # 解析 metrics
         metrics = OxOfficeMetrics(response.text)
-        
+
         # === 檢查 1: 記憶體使用率 ===
         memory_used_percent = metrics.get_memory_usage_percent()
         memory_available_percent = metrics.get_memory_available_percent()
-        
+
         perfdata.append(f"'memory_used_percent'={memory_used_percent:.2f}%;{args.warning};{args.critical};0;100")
         perfdata.append(f"'mem_available_pct'={memory_available_percent:.2f}%;;;0;100")
-        
+
         if memory_used_percent >= args.critical:
             criticals.append(f"記憶體使用率過高 {memory_used_percent:.1f}%")
         elif memory_used_percent >= args.warning:
             warnings.append(f"記憶體使用率 {memory_used_percent:.1f}%")
-        
+
         # === 檢查 2: oxoolwsd 主服務狀態 ===
         oxoolwsd_count = metrics.get('oxoolwsd_count')
         oxoolwsd_threads = metrics.get('oxoolwsd_thread_count')
         oxoolwsd_memory = metrics.get('oxoolwsd_memory_used_bytes')
-        
+
         # 修正判斷邏輯：檢查執行緒數而非 count
         # oxoolwsd_count 可能代表實例數或連線數，不代表服務狀態
         if oxoolwsd_threads == 0 or oxoolwsd_memory == 0:
             criticals.append("oxoolwsd 服務未執行")
-        
+
         perfdata.append(f"'oxoolwsd_count'={int(oxoolwsd_count)};;;0")
         perfdata.append(f"'oxoolwsd_threads'={int(oxoolwsd_threads)};;;0")
         perfdata.append(f"'oxoolwsd_memory_mb'={oxoolwsd_memory/1024/1024:.2f}MB;;;0")
-        
+
         # === 檢查 3: forkit 處理程序 ===
         forkit_count = metrics.get('forkit_count')
         forkit_memory = metrics.get('forkit_memory_used_bytes')
-        
+
         if forkit_count == 0:
             warnings.append("forkit 處理程序未執行")
-        
+
         perfdata.append(f"'forkit_count'={int(forkit_count)};;;0")
         perfdata.append(f"'forkit_memory_mb'={forkit_memory/1024/1024:.2f}MB;;;0")
-        
+
         # === 檢查 4: Kit 處理程序狀態 ===
         kit_count = metrics.get('kit_count')
         kit_unassigned = metrics.get('kit_unassigned_count')
         kit_assigned = metrics.get('kit_assigned_count')
         kit_segfault = metrics.get('kit_segfault_count')
-        
+
         perfdata.append(f"'kit_total'={int(kit_count)};;;0")
         perfdata.append(f"'kit_unassigned'={int(kit_unassigned)};;;0")
         perfdata.append(f"'kit_assigned'={int(kit_assigned)};;;0")
         perfdata.append(f"'kit_segfault'={int(kit_segfault)};;;0")
-        
+
         if kit_segfault > 0:
             warnings.append(f"Kit 處理程序發生 {int(kit_segfault)} 次段錯誤")
-        
+
         # === 檢查 5: 文件處理狀態 ===
         doc_active = metrics.get('document_active_views_all_count_total')
         doc_expired = metrics.get('document_expired_views_all_count_total')
         doc_total_views = metrics.get('document_all_views_all_count_total')
-        
+
         perfdata.append(f"'documents_active'={int(doc_active)};;;0")
         perfdata.append(f"'documents_expired'={int(doc_expired)};;;0")
         perfdata.append(f"'docs_total_views'={int(doc_total_views)};;;0")
-        
+
         # === 檢查 6: 錯誤計數 ===
         error_storage_low = metrics.get('error_storage_space_low')
         error_storage_conn = metrics.get('error_storage_connection')
         error_bad_request = metrics.get('error_bad_request')
         error_unauthorized = metrics.get('error_unauthorized_request')
         error_unavailable = metrics.get('error_service_unavailable')
-        
+
         perfdata.append(f"'error_storage_low'={int(error_storage_low)};;;0")
         perfdata.append(f"'error_storage_conn'={int(error_storage_conn)};;;0")
         perfdata.append(f"'error_bad_request'={int(error_bad_request)};;;0")
         perfdata.append(f"'error_svc_unavail'={int(error_unavailable)};;;0")
-        
+
         if error_storage_low > 0:
             criticals.append(f"儲存空間不足警告 ({int(error_storage_low)} 次)")
-        
+
         if error_storage_conn > 0:
             warnings.append(f"儲存連線錯誤 ({int(error_storage_conn)} 次)")
-        
+
         if error_unavailable > 0:
             criticals.append(f"服務無法使用 ({int(error_unavailable)} 次)")
-        
+
         # === 檢查 7: 效能指標 ===
         avg_load_time = metrics.get('document_all_view_load_duration_average_milliseconds')
         perfdata.append(f"'avg_view_load_ms'={avg_load_time:.2f}ms;;;0")
-        
+
         # 如果載入時間過長發出警告
         if avg_load_time > 5000:  # 5 秒
             warnings.append(f"文件載入時間較長 ({avg_load_time:.0f}ms)")
-        
+
         # === 資料傳輸統計 ===
         sent_bytes = metrics.get('document_all_sent_to_clients_total_bytes')
         recv_bytes = metrics.get('document_all_received_from_clients_total_bytes')
-        
+
         perfdata.append(f"'data_sent_mb'={sent_bytes/1024/1024:.2f}MB;;;0")
         perfdata.append(f"'data_received_mb'={recv_bytes/1024/1024:.2f}MB;;;0")
-        
+
         # === 組合最終輸出 ===
         if criticals:
             status = "CRITICAL"
@@ -209,23 +209,23 @@ def check_oxoffice(args):
             messages = [
                 f"OxOffice Online 運作正常 (記憶體 {memory_used_percent:.1f}%, {int(oxoolwsd_threads)} 執行緒)"
             ]
-        
+
         # 輸出結果（狀態訊息和效能資料用 | 分隔）
         output = f"{status} - {', '.join(messages)}"
         if perfdata:
             output += " | " + " ".join(perfdata)
-        
+
         print(output)
         return exit_code
-        
+
     except requests.exceptions.Timeout:
         print(f"CRITICAL - 連線逾時（{args.timeout} 秒）")
         return STATE_CRITICAL
-    
+
     except requests.exceptions.ConnectionError as e:
         print(f"CRITICAL - 連線失敗: {str(e)}")
         return STATE_CRITICAL
-    
+
     except Exception as e:
         print(f"UNKNOWN - 發生錯誤: {str(e)}")
         return STATE_UNKNOWN
@@ -243,7 +243,7 @@ def main():
   %(prog)s -H example.com -u admin -p secret --ssl --insecure -t 10
         """
     )
-    
+
     # 必要參數
     parser.add_argument('-H', '--host', required=True,
                         help='OxOffice Online 主機位址')
@@ -251,7 +251,7 @@ def main():
                         help='HTTP 基本認證使用者名稱')
     parser.add_argument('-p', '--password', required=True,
                         help='HTTP 基本認證密碼')
-    
+
     # 選用參數
     parser.add_argument('-P', '--port', type=int,
                         help='連接埠（預設: HTTP=80, HTTPS=443）')
@@ -261,15 +261,15 @@ def main():
                         help='不驗證 SSL 憑證')
     parser.add_argument('-t', '--timeout', type=int, default=10,
                         help='連線逾時秒數（預設: 10）')
-    
+
     # 閾值參數
     parser.add_argument('-w', '--warning', type=float, default=80,
                         help='記憶體使用率警告閾值百分比（預設: 80）')
     parser.add_argument('-c', '--critical', type=float, default=90,
                         help='記憶體使用率嚴重閾值百分比（預設: 90）')
-    
+
     args = parser.parse_args()
-    
+
     # 執行檢查
     sys.exit(check_oxoffice(args))
 
