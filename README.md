@@ -110,6 +110,22 @@
 
    您可於 Devices 清單 > OxOffice Online 伺服器 > Services 頁面查看服務監控的狀態，點擊該頁面的 Details 連結可查看各監控指標的歷史數據圖表。
 
+1. 於 LibreNMS 的 Web 管理界面的導覽列點選 Alerts > Alert Rules 選項進入 Alert Rules 頁面
+1. 點擊頁面左上方之 Create new alert rule 按鈕新增下列警報規則：
+
+    + OxOffice Online 服務異常（警告）
+        - Rule name: `OxOffice Online service warning`
+        - Severity: `Warning`
+        - 於表達式編輯器的下拉式選單選取 `services.service_type` 選項，運算子選擇 `equal` 然後數值欄位輸入 `oxoffice_online`，接著點擊右上角 Add rule 按鈕新增第二個條件，於表達式編輯器的下拉式選單選取 `services.status` 選項，運算子選擇 `equal` 然後數值欄位輸入 `1`
+    + OxOffice Online 服務異常（緊急）
+        - Rule name: `OxOffice Online service critical`
+        - Severity: `Critical`
+        - 於表達式編輯器的下拉式選單選取 `services.service_type` 選項，運算子選擇 `equal` 然後數值欄位輸入 `oxoffice_online`，接著點擊右上角 Add rule 按鈕新增第二個條件，於表達式編輯器的下拉式選單選取 `services.status` 選項，運算子選擇 `equal` 然後數值欄位輸入 `2`
+
+   接著點擊頁面下方的 Save Rule 按鈕以完成警報規則的新增操作。
+
+   於 OxOffice Online 服務發生異常時，LibreNMS 即會根據上述警報規則發送對應嚴重性等級的警報通知。
+
 ## 維運說明
 
 以下說明與本解決方案相關之維運細節：
