@@ -73,7 +73,7 @@ def check_oxoffice(args):
     
     # 建立 URL
     protocol = 'https' if args.ssl else 'http'
-    port = args.port if args.port else (443 if args.ssl else 80)
+    port = args.port if args.port else (443 if args.ssl else 9980)
     url = f"{protocol}://{args.host}:{port}/oxool/getMetrics"
     
     # 狀態訊息列表
