@@ -84,7 +84,9 @@
     + Debian 系 Linux 作業系統： `/usr/lib/nagios/plugins`
     + RedHat 系 Linux 作業系統： `/usr/lib64/nagios/plugins`
 
-1. 於 LibreNMS 的 Web 管理界面的導覽列點選 Services > Add Service 選項開啟 Add Service 頁面
+1. 於 LibreNMS 的 Web 管理界面的導覽列點選 Services > Add Service 選項開啟 Add Service 頁面：
+
+   ![Add Service 頁面開啟示意畫面截圖](doc-assets/add-service-entrypoint.png "Add Service 頁面開啟示意畫面")
 1. 於 Add Service 頁面中，依序設定下列欄位：
     + Name: `MODAODFWEB 服務監控`
     + Device：選取運行 MODAODFWEB 服務的伺服器
@@ -106,25 +108,36 @@
           指定記憶體使用率警告閾值百分比（例如 `80` 表示 80%）
         - `--critical <PERCENTAGE>`  
           指定記憶體使用率嚴重閾值百分比（例如 `90` 表示 90%）
+
+   ![服務新增示意畫面截圖](doc-assets/add-service.png "服務新增示意畫面")
 1. 點擊 Add Service 頁面下方的 Add Service 按鈕以完成服務監控的新增操作，過至多 5 分鐘後 LibreNMS 即會開始監控 MODAODFWEB 服務的狀態。
 
-   您可於 Devices 清單 > MODAODFWEB 伺服器 > Services 頁面查看服務監控的狀態，點擊該頁面的 Details 連結可查看各監控指標的歷史數據圖表。
+   您可於 Devices 清單 > \_MODAODFWEB 伺服器\_ > Services 頁面查看服務監控的狀態，點擊該頁面的 Details 連結可查看各監控指標的歷史數據圖表：
 
-1. 於 LibreNMS 的 Web 管理界面的導覽列點選 Alerts > Alert Rules 選項進入 Alert Rules 頁面
+   ![服務監控歷史數據圖表示意畫面截圖](doc-assets/service-details.png "服務監控歷史數據圖表示意畫面")
+1. 於 LibreNMS 的 Web 管理界面的導覽列點選 Alerts > Alert Rules 選項進入 Alert Rules 頁面：
+
+   ![Alert Rules 頁面進入方式示意畫面截圖](doc-assets/alert-rules-entrypoint.png "Alert Rules 頁面進入方式示意畫面")
 1. 點擊頁面左上方之 Create new alert rule 按鈕新增下列警報規則：
 
     + MODAODFWEB 服務異常（警告）
         - Rule name: `MODAODFWEB service warning`
         - 於表達式編輯器的下拉式選單選取 `services.service_type` 選項，運算子選擇 `equal` 然後數值欄位輸入 `modaodfweb`，接著點擊右上角 Add rule 按鈕新增第二個條件，於表達式編輯器的下拉式選單選取 `services.service_status` 選項，運算子選擇 `equal` 然後數值欄位輸入 `1`
         - Severity: `Warning`
+
+      ![新增 MODAODFWEB 服務異常（警告）警報規則示意畫面截圖](doc-assets/add-service-warning-alert-rule.png "新增 MODAODFWEB 服務異常（警告）警報規則示意畫面")
     + MODAODFWEB 服務異常（緊急）
         - Rule name: `MODAODFWEB service critical`
         - 於表達式編輯器的下拉式選單選取 `services.service_type` 選項，運算子選擇 `equal` 然後數值欄位輸入 `modaodfweb`，接著點擊右上角 Add rule 按鈕新增第二個條件，於表達式編輯器的下拉式選單選取 `services.service_status` 選項，運算子選擇 `equal` 然後數值欄位輸入 `2`
         - Severity: `Critical`
 
+      ![新增 MODAODFWEB 服務異常（緊急）警報規則示意畫面截圖](doc-assets/add-service-critical-alert-rule.png "新增 MODAODFWEB 服務異常（緊急）警報規則示意畫面")
+
    接著點擊頁面下方的 Save Rule 按鈕以完成警報規則的新增操作。
 
-   於 MODAODFWEB 服務發生異常時，LibreNMS 即會根據上述警報規則發送對應嚴重性等級的警報通知。
+   於 MODAODFWEB 服務發生異常時，LibreNMS 即會根據上述警報規則發送對應嚴重性等級的警報通知：
+
+    ![警報通知示意畫面截圖](doc-assets/alert-triggered.png "警報通知示意畫面")
 
 ## 維運說明
 
