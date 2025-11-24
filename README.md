@@ -95,7 +95,7 @@
         - （必填）`--password <PASSWORD>`  
           指定 MODAODFWEB 服務的管理員帳號密碼
         - （必填）`--port <PORT>`  
-          指定 MODAODFWEB 服務的監聽通訊埠號（預設值： `9980`）
+          指定 MODAODFWEB 服務的監聽通訊埠號（預設值： `443`（啟用 SSL/TLS 時）、`9980`（未啟用 SSL/TLS 時））
         - `--timeout <SECONDS>`  
           指定監控程序的逾時秒數（預設值： `10`）
         - `--ssl`
