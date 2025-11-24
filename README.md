@@ -29,7 +29,7 @@
 
 ### 建置流程
 
-1. 於本產品的[釋出頁面](https://gitlab-test.infra.ossii.com.tw/brlin/modaodfweb-monitoring/-/releases)下載部署包。
+1. 於本產品的[釋出頁面](https://gitlab-test.infra.ossii.com.tw/brlin/modaodfweb-librenms-monitoring/-/releases)下載部署包。
 1. 將部署包上傳至 LibreNMS 監控系統的伺服器。
 1. 於 LibreNMS 伺服器的命令列界面執行下列命令解開部署包：
 
