@@ -9,7 +9,7 @@ Example:
     check_modaodfweb.py -H 192.168.1.100 -u admin -p admin
     check_modaodfweb.py -H 192.168.1.100 -u admin -p admin --ssl -w 80 -c 90
 
-Copyright 2025 Jason Tools <https://www.jason.tools/>
+Copyright 2025 Jason Tools <https://www.jason.tools/contact>
 Copyright 2025 Buo-ren Lin (OSSII) <buoren.lin@ossii.com.tw>
 SPDX-License-Identifier: LicenseRef-Proprietary
 """
