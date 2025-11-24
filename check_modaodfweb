@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
-Nagios/LibreNMS Plugin for OxOffice Online
+Nagios/LibreNMS Plugin for MODAODFWEB
 
 Usage
-    check_oxoffice_online.py -H <Host> -u <User> -p <Password> [OPTIONS]
+    check_modaodfweb.py -H <Host> -u <User> -p <Password> [OPTIONS]
 
 Example:
-    check_oxoffice_online.py -H 192.168.1.100 -u admin -p admin
-    check_oxoffice_online.py -H 192.168.1.100 -u admin -p admin --ssl -w 80 -c 90
+    check_modaodfweb.py -H 192.168.1.100 -u admin -p admin
+    check_modaodfweb.py -H 192.168.1.100 -u admin -p admin --ssl -w 80 -c 90
 
 Copyright 2025 Jason Tools <https://www.jason.tools/>
+Copyright 2025 Buo-ren Lin (OSSII) <buoren.lin@ossii.com.tw>
 SPDX-License-Identifier: LicenseRef-Proprietary
 """
 
@@ -28,8 +29,8 @@ STATE_WARNING = 1
 STATE_CRITICAL = 2
 STATE_UNKNOWN = 3
 
-class OxOfficeMetrics:
-    """解析 OxOffice Online metrics"""
+class OnlineMetrics:
+    """解析 Online 服務的監控指標"""
 
     def __init__(self, metrics_text):
         self.metrics = {}
@@ -68,8 +69,8 @@ class OxOfficeMetrics:
         return 0
 
 
-def check_oxoffice(args):
-    """執行 OxOffice Online 檢查"""
+def check_modaodfweb(args):
+    """執行 MODAODFWEB 檢查"""
 
     # 建立 URL
     protocol = 'https' if args.ssl else 'http'
@@ -96,7 +97,7 @@ def check_oxoffice(args):
             return STATE_CRITICAL
 
         # 解析 metrics
-        metrics = OxOfficeMetrics(response.text)
+        metrics = OnlineMetrics(response.text)
 
         # === 記憶體使用 ===
         global_host_system_memory_bytes = metrics.get('global_host_system_memory_bytes')
@@ -136,7 +137,7 @@ def check_oxoffice(args):
             exit_code = STATE_OK
             # 簡化輸出訊息，避免被誤認為效能資料
             messages = [
-                f"OxOffice Online 運作正常"
+                f"MODAODFWEB 運作正常"
             ]
 
         # 輸出結果（狀態訊息和效能資料用 | 分隔）
@@ -163,7 +164,7 @@ def check_oxoffice(args):
 def main():
     """主程式"""
     parser = argparse.ArgumentParser(
-        description='監測 OxOffice Online 服務狀態和效能',
+        description='監測 MODAODFWEB 服務狀態和效能',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 範例:
@@ -175,7 +176,7 @@ def main():
 
     # 必要參數
     parser.add_argument('-H', '--host', required=True,
-                        help='OxOffice Online 主機位址')
+                        help='MODAODFWEB 主機位址')
     parser.add_argument('-u', '--username', required=True,
                         help='HTTP 基本認證使用者名稱')
     parser.add_argument('-p', '--password', required=True,
@@ -200,7 +201,7 @@ def main():
     args = parser.parse_args()
 
     # 執行檢查
-    sys.exit(check_oxoffice(args))
+    sys.exit(check_modaodfweb(args))
 
 
 if __name__ == '__main__':
