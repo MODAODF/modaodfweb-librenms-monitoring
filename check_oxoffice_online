@@ -136,7 +136,7 @@ def check_oxoffice(args):
             exit_code = STATE_OK
             # 簡化輸出訊息，避免被誤認為效能資料
             messages = [
-                f"OxOffice Online 運作正常 (記憶體 {memory_used_percent:.1f}%, {int(oxoolwsd_threads)} 執行緒)"
+                f"OxOffice Online 運作正常"
             ]
 
         # 輸出結果（狀態訊息和效能資料用 | 分隔）
