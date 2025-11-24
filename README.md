@@ -137,7 +137,11 @@
 
    於 MODAODFWEB 服務發生異常時，LibreNMS 即會根據上述警報規則發送對應嚴重性等級的警報通知：
 
-    ![警報通知示意畫面截圖](doc-assets/alert-triggered.png "警報通知示意畫面")
+    ![警報通知示意畫面截圖（以 Rocket.Chat 為例）](doc-assets/alert-notification-example-rocketchat.png "警報通知示意畫面（以 Rocket.Chat 為例）")
+
+   您亦可於 Alert > Notifications 頁面查看相關資訊：
+
+    ![警報通知清單示意畫面截圖](doc-assets/alert-notifications-page.png "警報通知清單示意畫面")
 
 ## 維運說明
 
