@@ -3,7 +3,7 @@
 監控 MODAODFWEB 服務狀態並在異常時發送警報以進行即時應對。
 
 <https://gitlab-test.infra.ossii.com.tw/brlin/modaodfweb-monitoring>  
-[![pre-commit 框架已引入標誌](https://img.shields.io/badge/pre--commit-已引入-brightgreen?logo=pre-commit&logoColor=white "鄙專案使用 pre-commit 框架來檢查潛在問題")](https://pre-commit.com/)
+[![pre-commit 框架已引入標誌](https://img.shields.io/badge/pre--commit-已引入-brightgreen?logo=pre-commit&logoColor=white "敝專案使用 pre-commit 框架來檢查潛在問題")](https://pre-commit.com/)
 
 ## 建置說明
 
