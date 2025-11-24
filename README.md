@@ -116,11 +116,11 @@
     + MODAODFWEB 服務異常（警告）
         - Rule name: `MODAODFWEB service warning`
         - Severity: `Warning`
-        - 於表達式編輯器的下拉式選單選取 `services.service_type` 選項，運算子選擇 `equal` 然後數值欄位輸入 `modaodfweb`，接著點擊右上角 Add rule 按鈕新增第二個條件，於表達式編輯器的下拉式選單選取 `services.status` 選項，運算子選擇 `equal` 然後數值欄位輸入 `1`
+        - 於表達式編輯器的下拉式選單選取 `services.service_type` 選項，運算子選擇 `equal` 然後數值欄位輸入 `modaodfweb`，接著點擊右上角 Add rule 按鈕新增第二個條件，於表達式編輯器的下拉式選單選取 `services.service_status` 選項，運算子選擇 `equal` 然後數值欄位輸入 `1`
     + MODAODFWEB 服務異常（緊急）
         - Rule name: `MODAODFWEB service critical`
         - Severity: `Critical`
-        - 於表達式編輯器的下拉式選單選取 `services.service_type` 選項，運算子選擇 `equal` 然後數值欄位輸入 `modaodfweb`，接著點擊右上角 Add rule 按鈕新增第二個條件，於表達式編輯器的下拉式選單選取 `services.status` 選項，運算子選擇 `equal` 然後數值欄位輸入 `2`
+        - 於表達式編輯器的下拉式選單選取 `services.service_type` 選項，運算子選擇 `equal` 然後數值欄位輸入 `modaodfweb`，接著點擊右上角 Add rule 按鈕新增第二個條件，於表達式編輯器的下拉式選單選取 `services.service_status` 選項，運算子選擇 `equal` 然後數值欄位輸入 `2`
 
    接著點擊頁面下方的 Save Rule 按鈕以完成警報規則的新增操作。
 
