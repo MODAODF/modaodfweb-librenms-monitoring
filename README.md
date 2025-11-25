@@ -172,6 +172,6 @@
 
 ## 授權條款
 
-除非另有註明（個別檔案的開頭 / [檔案開頭註解](https://reuse.software/spec-3.3/#comment-headers)），本產品為晟鑫科技股份有限公司的智慧財產，保留所有權利。
+除非另有註明（個別檔案的開頭 / [檔案開頭註解](https://reuse.software/spec-3.3/#comment-headers)），本產品以 [MIT 授權條款](https://opensource.org/licenses/MIT) 釋出供大眾於授權範圍內自由使用。
 
 本作品遵從 [REUSE 規範](https://reuse.software/spec/)，參閱 [REUSE - Make licensing easy for everyone](https://reuse.software/) 網站以了解本產品的授權相關資訊。
