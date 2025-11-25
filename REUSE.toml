@@ -20,4 +20,4 @@ path = [
     "**/doc-assets/*.png"
 ]
 SPDX-FileCopyrightText = '2025 Buo-ren Lin (OSSII) <buoren.lin@ossii.com.tw>'
-SPDX-License-Identifier = 'AGPL-3.0-or-later'
+SPDX-License-Identifier = 'MIT'

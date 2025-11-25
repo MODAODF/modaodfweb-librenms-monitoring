@@ -1,5 +1,0 @@
-# The LicenseRef-Proprietary pseudo License
-
-Files under this pseudo license is proprietary property of the entity enumerated in the accompanied copyright declaration, ALL RIGHTS RESERVED.
-
-If you want to use these files you need to get authorization first, contact the address in the copyright declaration to initiate the request.

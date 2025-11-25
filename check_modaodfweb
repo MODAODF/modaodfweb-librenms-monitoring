@@ -11,7 +11,7 @@ Example:
 
 Copyright 2025 Jason Tools <https://www.jason.tools/contact>
 Copyright 2025 Buo-ren Lin (OSSII) <buoren.lin@ossii.com.tw>
-SPDX-License-Identifier: LicenseRef-Proprietary
+SPDX-License-Identifier: MIT
 """
 
 import sys
